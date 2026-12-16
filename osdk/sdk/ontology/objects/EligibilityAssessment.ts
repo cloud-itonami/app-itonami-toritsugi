@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RelaySession } from './RelaySession.js';
+import type { ProcedureDefinition } from './ProcedureDefinition.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,8 +17,8 @@ import type {
 
 export namespace EligibilityAssessment {
   export type PropertyKeys =
-    | 'assessedTimestamp'
-    | 'benefitName'
+    | 'assessmentDate'
+    | 'canonicalTargetId'
     | 'confidenceScore'
     | 'createdAt'
     | 'egressPermitted'
@@ -26,27 +26,31 @@ export namespace EligibilityAssessment {
     | 'executionMode'
     | 'governanceStatus'
     | 'isEligible'
-    | 'sourceProcedureId'
+    | 'matchedCriteria'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceProcedureCode'
+    | 'unmatchedCriteria'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly relaySession: $SingleLinkAccessor<RelaySession>;
+    readonly procedureDefinition: $SingleLinkAccessor<ProcedureDefinition>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessedTimestamp'
+     *   display name: 'AssessmentDate'
      */
-    readonly assessedTimestamp: $PropType['timestamp'] | undefined;
+    readonly assessmentDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BenefitName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly benefitName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +96,33 @@ export namespace EligibilityAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'SourceProcedureId'
+     *   display name: 'MatchedCriteria'
      */
-    readonly sourceProcedureId: $PropType['string'] | undefined;
+    readonly matchedCriteria: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceProcedureCode'
+     */
+    readonly sourceProcedureCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UnmatchedCriteria'
+     */
+    readonly unmatchedCriteria: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface EligibilityAssessment extends $ObjectTypeDefinition {
     strictProps: EligibilityAssessment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EligibilityAssessment';
-    description: 'An assessment of whether a member may be eligible for a specific benefit or procedure (制度/給付).';
+    description: "An assessment of a member's eligibility for a specific procedure or benefit, including matched criteria and confidence.";
     displayName: 'Eligibility Assessment';
     icon: {
       type: 'blueprint';
@@ -146,13 +174,13 @@ export interface EligibilityAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      relaySession: $ObjectMetadata.Link<RelaySession, false>;
+      procedureDefinition: $ObjectMetadata.Link<ProcedureDefinition, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +189,15 @@ export interface EligibilityAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssessedTimestamp'
+       *   display name: 'AssessmentDate'
        */
-      assessedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      assessmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BenefitName'
+       *   display name: 'CanonicalTargetId'
        */
-      benefitName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +243,33 @@ export interface EligibilityAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceProcedureId'
+       *   display name: 'MatchedCriteria'
        */
-      sourceProcedureId: $PropertyDef<'string', 'nullable', 'single'>;
+      matchedCriteria: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceProcedureCode'
+       */
+      sourceProcedureCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UnmatchedCriteria'
+       */
+      unmatchedCriteria: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -8,9 +8,27 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace publishGuidanceRecord {
+export namespace initiateMemberRelay {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    completedAt: {
+      displayName: 'CompletedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    consentScope: {
+      displayName: 'ConsentScope';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,32 +59,38 @@ export namespace publishGuidanceRecord {
       nullable: false;
       type: 'string';
     };
-    isPublished: {
-      displayName: 'IsPublished';
+    initiatedAt: {
+      displayName: 'InitiatedAt';
       multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      nullable: true;
+      type: 'timestamp';
     };
-    isSigned: {
-      displayName: 'IsSigned';
+    isSelfSubmit: {
+      displayName: 'IsSelfSubmit';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    publishedTimestamp: {
-      displayName: 'PublishedTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    recordContent: {
-      displayName: 'RecordContent';
+    memberDid: {
+      displayName: 'MemberDid';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    sourceCitations: {
-      displayName: 'SourceCitations';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    relayStatus: {
+      displayName: 'RelayStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -86,9 +110,15 @@ export namespace publishGuidanceRecord {
   };
 
   /**
-   * Sign and emit a guidance record to the mesh (gated at Council Lv6+; R0 = dry-run only).
+   * Creates a new relay record for a consenting member, establishing consent scope and linking to the target procedure.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly consentScope: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +129,17 @@ export namespace publishGuidanceRecord {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished: ActionParam.PrimitiveType<'boolean'>;
+    readonly initiatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly isSigned?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isSelfSubmit?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly publishedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly memberDid: ActionParam.PrimitiveType<'string'>;
 
-    readonly recordContent: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceCitations?: ActionParam.PrimitiveType<'string'> | null;
+    readonly relayStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +149,72 @@ export namespace publishGuidanceRecord {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sign and emit a guidance record to the mesh (gated at Council Lv6+; R0 = dry-run only).
+     * Creates a new relay record for a consenting member, establishing consent scope and linking to the target procedure.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: publishGuidanceRecord.Params,
+      args: initiateMemberRelay.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<publishGuidanceRecord.Params>,
+      args: ReadonlyArray<initiateMemberRelay.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Sign and emit a guidance record to the mesh (gated at Council Lv6+; R0 = dry-run only).
+ * Creates a new relay record for a consenting member, establishing consent scope and linking to the target procedure.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
+ * @param {ActionParam.PrimitiveType<"string">} consentScope
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isPublished
- * @param {ActionParam.PrimitiveType<"boolean">} [isSigned]
- * @param {ActionParam.PrimitiveType<"timestamp">} publishedTimestamp
- * @param {ActionParam.PrimitiveType<"string">} recordContent
- * @param {ActionParam.PrimitiveType<"string">} [sourceCitations]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [initiatedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isSelfSubmit]
+ * @param {ActionParam.PrimitiveType<"string">} memberDid
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} relayStatus
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface publishGuidanceRecord extends ActionDefinition<publishGuidanceRecord.Signatures> {
+export interface initiateMemberRelay extends ActionDefinition<initiateMemberRelay.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'publishGuidanceRecord';
-    description: 'Sign and emit a guidance record to the mesh (gated at Council Lv6+; R0 = dry-run only).';
-    displayName: 'Publish Guidance Record';
+    apiName: 'initiateMemberRelay';
+    description: 'Creates a new relay record for a consenting member, establishing consent scope and linking to the target procedure.';
+    displayName: 'Initiate Member Relay';
     modifiedEntities: {
-      GuidanceRecord: {
+      MemberRelayRecord: {
         created: true;
         modified: false;
       };
     };
-    parameters: publishGuidanceRecord.ParamsDefinition;
-    rid: 'ri.action.publish-guidance-record';
+    parameters: initiateMemberRelay.ParamsDefinition;
+    rid: 'ri.action.initiate-member-relay';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'publish-guidance-record';
+    unsanitizedApiName: 'initiate-member-relay';
 
-    signatures: publishGuidanceRecord.Signatures;
+    signatures: initiateMemberRelay.Signatures;
   };
-  apiName: 'publishGuidanceRecord';
+  apiName: 'initiateMemberRelay';
   type: 'action';
-  unsanitizedApiName: 'publish-guidance-record';
+  unsanitizedApiName: 'initiate-member-relay';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const publishGuidanceRecord: publishGuidanceRecord = {
-  apiName: 'publishGuidanceRecord',
+export const initiateMemberRelay: initiateMemberRelay = {
+  apiName: 'initiateMemberRelay',
   type: 'action',
-  unsanitizedApiName: 'publish-guidance-record',
+  unsanitizedApiName: 'initiate-member-relay',
   osdkMetadata: $osdkMetadata,
 };

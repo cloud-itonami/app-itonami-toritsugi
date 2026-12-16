@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcedureDefinition } from './ProcedureDefinition.js';
+import type { MemberRelayRecord } from './MemberRelayRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GuidanceRecord {
+export namespace RelaySubmission {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'governanceGateLevel'
     | 'governanceStatus'
-    | 'isPublished'
-    | 'isSigned'
-    | 'publishedTimestamp'
-    | 'recordContent'
-    | 'sourceCitations'
+    | 'isProxySubmission'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'submissionChannel'
+    | 'submissionDate'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly procedureDefinition: $SingleLinkAccessor<ProcedureDefinition>;
+    readonly memberRelayRecord: $SingleLinkAccessor<MemberRelayRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,39 +70,45 @@ export namespace GuidanceRecord {
     /**
      *   property status: active
      *
+     *   display name: 'GovernanceGateLevel'
+     */
+    readonly governanceGateLevel: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'IsProxySubmission'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly isProxySubmission: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsSigned'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isSigned: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublishedTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly publishedTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordContent'
+     *   display name: 'SubmissionChannel'
      */
-    readonly recordContent: $PropType['string'] | undefined;
+    readonly submissionChannel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceCitations'
+     *   display name: 'SubmissionDate'
      */
-    readonly sourceCitations: $PropType['string'] | undefined;
+    readonly submissionDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace GuidanceRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GuidanceRecord, GuidanceRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<RelaySubmission, RelaySubmission.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GuidanceRecord.Props = keyof GuidanceRecord.Props,
-  > = $Osdk.Instance<GuidanceRecord, OPTIONS, K>;
+    K extends keyof RelaySubmission.Props = keyof RelaySubmission.Props,
+  > = $Osdk.Instance<RelaySubmission, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GuidanceRecord.Props = keyof GuidanceRecord.Props,
+    K extends keyof RelaySubmission.Props = keyof RelaySubmission.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GuidanceRecord extends $ObjectTypeDefinition {
+export interface RelaySubmission extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GuidanceRecord';
+  apiName: 'RelaySubmission';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GuidanceRecord.ObjectSet;
-    props: GuidanceRecord.Props;
-    linksType: GuidanceRecord.Links;
-    strictProps: GuidanceRecord.StrictProps;
+    objectSet: RelaySubmission.ObjectSet;
+    props: RelaySubmission.Props;
+    linksType: RelaySubmission.Links;
+    strictProps: RelaySubmission.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'GuidanceRecord';
-    description: 'A source-cited aggregate guidance or relay record published by the toritsugi actor (self-publication backlog).';
-    displayName: 'Guidance Record';
+    apiName: 'RelaySubmission';
+    description: 'A submission relayed on behalf of a member through a government procedure, tracking the submission lifecycle and governance gates.';
+    displayName: 'Relay Submission';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface GuidanceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      procedureDefinition: $ObjectMetadata.Link<ProcedureDefinition, false>;
+      memberRelayRecord: $ObjectMetadata.Link<MemberRelayRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,39 +205,45 @@ export interface GuidanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GovernanceGateLevel'
+       */
+      governanceGateLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'IsProxySubmission'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isProxySubmission: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsSigned'
+       *   display name: 'OntologyVerificationState'
        */
-      isSigned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublishedTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      publishedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordContent'
+       *   display name: 'SubmissionChannel'
        */
-      recordContent: $PropertyDef<'string', 'nullable', 'single'>;
+      submissionChannel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceCitations'
+       *   display name: 'SubmissionDate'
        */
-      sourceCitations: $PropertyDef<'string', 'nullable', 'single'>;
+      submissionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,7 +257,7 @@ export interface GuidanceRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GuidanceRecord';
+    rid: 'ri.RelaySubmission';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -239,13 +265,13 @@ export interface GuidanceRecord extends $ObjectTypeDefinition {
   };
 }
 
-export const GuidanceRecord = {
+export const RelaySubmission = {
   type: 'object',
-  apiName: 'GuidanceRecord',
+  apiName: 'RelaySubmission',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GuidanceRecord',
+    rid: 'ri.RelaySubmission',
   },
-} satisfies GuidanceRecord & { internalDoNotUseMetadata: { rid: string } } as GuidanceRecord;
+} satisfies RelaySubmission & { internalDoNotUseMetadata: { rid: string } } as RelaySubmission;

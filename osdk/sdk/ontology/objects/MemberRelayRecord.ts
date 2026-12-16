@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MemberProfile } from './MemberProfile.js';
-import type { EligibilityAssessment } from './EligibilityAssessment.js';
+import type { ProcedureDefinition } from './ProcedureDefinition.js';
+import type { RelaySubmission } from './RelaySubmission.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +18,51 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RelaySession {
+export namespace MemberRelayRecord {
   export type PropertyKeys =
-    | 'completedTimestamp'
+    | 'canonicalTargetId'
+    | 'completedAt'
+    | 'consentScope'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSelfSubmitMode'
-    | 'relayDepth'
-    | 'sessionStatus'
-    | 'startedTimestamp'
+    | 'initiatedAt'
+    | 'isSelfSubmit'
+    | 'memberDid'
+    | 'ontologyVerificationState'
+    | 'relayStatus'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly eligibilityAssessments: EligibilityAssessment.ObjectSet;
-    readonly memberProfile: $SingleLinkAccessor<MemberProfile>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly procedureDefinition: ProcedureDefinition.ObjectSet;
+    readonly relaySubmissions: RelaySubmission.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConsentScope'
+     */
+    readonly consentScope: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +96,39 @@ export namespace RelaySession {
     /**
      *   property status: active
      *
-     *   display name: 'IsSelfSubmitMode'
+     *   display name: 'InitiatedAt'
      */
-    readonly isSelfSubmitMode: $PropType['boolean'] | undefined;
+    readonly initiatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RelayDepth'
+     *   display name: 'IsSelfSubmit'
      */
-    readonly relayDepth: $PropType['integer'] | undefined;
+    readonly isSelfSubmit: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionStatus'
+     *   display name: 'MemberDid'
      */
-    readonly sessionStatus: $PropType['string'] | undefined;
+    readonly memberDid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly startedTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RelayStatus'
+     */
+    readonly relayStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +144,35 @@ export namespace RelaySession {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RelaySession, RelaySession.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<MemberRelayRecord, MemberRelayRecord.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RelaySession.Props = keyof RelaySession.Props,
-  > = $Osdk.Instance<RelaySession, OPTIONS, K>;
+    K extends keyof MemberRelayRecord.Props = keyof MemberRelayRecord.Props,
+  > = $Osdk.Instance<MemberRelayRecord, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RelaySession.Props = keyof RelaySession.Props,
+    K extends keyof MemberRelayRecord.Props = keyof MemberRelayRecord.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RelaySession extends $ObjectTypeDefinition {
+export interface MemberRelayRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RelaySession';
+  apiName: 'MemberRelayRecord';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RelaySession.ObjectSet;
-    props: RelaySession.Props;
-    linksType: RelaySession.Links;
-    strictProps: RelaySession.StrictProps;
+    objectSet: MemberRelayRecord.ObjectSet;
+    props: MemberRelayRecord.Props;
+    linksType: MemberRelayRecord.Links;
+    strictProps: MemberRelayRecord.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'RelaySession';
-    description: 'An active relay session where toritsugi guides a member through a procedure (案内 + 伴走 + 本人提出支援).';
-    displayName: 'Relay Session';
+    apiName: 'MemberRelayRecord';
+    description: "A consented member's relay session through a government procedure, tracking the member's identity, consent scope, and relay status.";
+    displayName: 'Member Relay Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,14 +180,16 @@ export interface RelaySession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      eligibilityAssessments: $ObjectMetadata.Link<EligibilityAssessment, true>;
-      memberProfile: $ObjectMetadata.Link<MemberProfile, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      procedureDefinition: $ObjectMetadata.Link<ProcedureDefinition, true>;
+      relaySubmissions: $ObjectMetadata.Link<RelaySubmission, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +198,21 @@ export interface RelaySession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      completedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConsentScope'
+       */
+      consentScope: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +246,39 @@ export interface RelaySession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSelfSubmitMode'
+       *   display name: 'InitiatedAt'
        */
-      isSelfSubmitMode: $PropertyDef<'boolean', 'nullable', 'single'>;
+      initiatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RelayDepth'
+       *   display name: 'IsSelfSubmit'
        */
-      relayDepth: $PropertyDef<'integer', 'nullable', 'single'>;
+      isSelfSubmit: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionStatus'
+       *   display name: 'MemberDid'
        */
-      sessionStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      memberDid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      startedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RelayStatus'
+       */
+      relayStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,7 +292,7 @@ export interface RelaySession extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RelaySession';
+    rid: 'ri.MemberRelayRecord';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -242,13 +300,13 @@ export interface RelaySession extends $ObjectTypeDefinition {
   };
 }
 
-export const RelaySession = {
+export const MemberRelayRecord = {
   type: 'object',
-  apiName: 'RelaySession',
+  apiName: 'MemberRelayRecord',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RelaySession',
+    rid: 'ri.MemberRelayRecord',
   },
-} satisfies RelaySession & { internalDoNotUseMetadata: { rid: string } } as RelaySession;
+} satisfies MemberRelayRecord & { internalDoNotUseMetadata: { rid: string } } as MemberRelayRecord;

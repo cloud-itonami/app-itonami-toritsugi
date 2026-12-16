@@ -1,166 +1,8 @@
 {
   "actionTypes": {
-    "assemble-document-checklist": {
-      "apiName": "assemble-document-checklist",
-      "description": "Generate the 必要書類 checklist for a member based on the selected procedure definition.",
-      "displayName": "Assemble Document Checklist",
-      "operations": [
-        {
-          "objectTypeApiName": "DocumentChecklist",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "documentName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DocumentName",
-          "required": true,
-          "typeClasses": []
-        },
-        "documentType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DocumentType",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isObtained": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsObtained",
-          "required": true,
-          "typeClasses": []
-        },
-        "obtainedTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ObtainedTimestamp",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.assemble-document-checklist",
-      "status": "ACTIVE"
-    },
     "assess-member-eligibility": {
       "apiName": "assess-member-eligibility",
-      "description": "Evaluate a member's eligibility for a specific benefit or procedure based on jurisdiction and profile data.",
+      "description": "Runs an eligibility assessment for a member against a procedure's criteria, producing a confidence-scored determination.",
       "displayName": "Assess Member Eligibility",
       "operations": [
         {
@@ -169,22 +11,22 @@
         }
       ],
       "parameters": {
-        "assessedTimestamp": {
+        "assessmentDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "AssessedTimestamp",
-          "required": false,
+          "displayName": "AssessmentDate",
+          "required": true,
           "typeClasses": []
         },
-        "benefitName": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BenefitName",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "confidenceScore": {
@@ -294,12 +136,48 @@
           "required": true,
           "typeClasses": []
         },
-        "sourceProcedureId": {
+        "matchedCriteria": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceProcedureId",
+          "displayName": "MatchedCriteria",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceProcedureCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceProcedureCode",
+          "required": false,
+          "typeClasses": []
+        },
+        "unmatchedCriteria": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "UnmatchedCriteria",
           "required": false,
           "typeClasses": []
         },
@@ -325,23 +203,41 @@
       "rid": "ri.action.assess-member-eligibility",
       "status": "ACTIVE"
     },
-    "complete-relay-session": {
-      "apiName": "complete-relay-session",
-      "description": "Mark a relay session as completed after the member has successfully submitted their procedure.",
-      "displayName": "Complete Relay Session",
+    "complete-member-relay": {
+      "apiName": "complete-member-relay",
+      "description": "Marks a member relay record as completed, recording the completion timestamp and final status.",
+      "displayName": "Complete Member Relay",
       "operations": [
         {
-          "objectTypeApiName": "RelaySession",
+          "objectTypeApiName": "MemberRelayRecord",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "completedTimestamp": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "CompletedTimestamp",
+          "displayName": "CompletedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "consentScope": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConsentScope",
           "required": true,
           "typeClasses": []
         },
@@ -434,40 +330,58 @@
             }
           }
         },
-        "isSelfSubmitMode": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsSelfSubmitMode",
-          "required": false,
-          "typeClasses": []
-        },
-        "relayDepth": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RelayDepth",
-          "required": false,
-          "typeClasses": []
-        },
-        "sessionStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SessionStatus",
-          "required": true,
-          "typeClasses": []
-        },
-        "startedTimestamp": {
+        "initiatedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "StartedTimestamp",
+          "displayName": "InitiatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "isSelfSubmit": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsSelfSubmit",
+          "required": false,
+          "typeClasses": []
+        },
+        "memberDid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MemberDid",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "relayStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RelayStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -489,27 +403,27 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.complete-relay-session",
+      "rid": "ri.action.complete-member-relay",
       "status": "ACTIVE"
     },
-    "initiate-relay-session": {
-      "apiName": "initiate-relay-session",
-      "description": "Start a new relay session for a member, surfacing eligible procedures and beginning the 案内 + 伴走 flow.",
-      "displayName": "Initiate Relay Session",
+    "draft-guidance-publication": {
+      "apiName": "draft-guidance-publication",
+      "description": "Creates a dry-run guidance publication draft with source citations, pending Council-level signing.",
+      "displayName": "Draft Guidance Publication",
       "operations": [
         {
-          "objectTypeApiName": "RelaySession",
+          "objectTypeApiName": "GuidancePublication",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "completedTimestamp": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CompletedTimestamp",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -601,170 +515,12 @@
             }
           }
         },
-        "isSelfSubmitMode": {
+        "isDryRun": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsSelfSubmitMode",
-          "required": false,
-          "typeClasses": []
-        },
-        "relayDepth": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RelayDepth",
-          "required": false,
-          "typeClasses": []
-        },
-        "sessionStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SessionStatus",
-          "required": true,
-          "typeClasses": []
-        },
-        "startedTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "StartedTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.initiate-relay-session",
-      "status": "ACTIVE"
-    },
-    "publish-guidance-record": {
-      "apiName": "publish-guidance-record",
-      "description": "Sign and emit a guidance record to the mesh (gated at Council Lv6+; R0 = dry-run only).",
-      "displayName": "Publish Guidance Record",
-      "operations": [
-        {
-          "objectTypeApiName": "GuidanceRecord",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isPublished": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsPublished",
+          "displayName": "IsDryRun",
           "required": true,
           "typeClasses": []
         },
@@ -774,25 +530,52 @@
           },
           "description": "",
           "displayName": "IsSigned",
-          "required": false,
-          "typeClasses": []
-        },
-        "publishedTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "PublishedTimestamp",
           "required": true,
           "typeClasses": []
         },
-        "recordContent": {
+        "meshTopic": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RecordContent",
+          "displayName": "MeshTopic",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "publicationDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PublicationDate",
           "required": true,
+          "typeClasses": []
+        },
+        "publicationStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicationStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sourceCitations": {
@@ -823,123 +606,706 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.publish-guidance-record",
+      "rid": "ri.action.draft-guidance-publication",
+      "status": "ACTIVE"
+    },
+    "initiate-member-relay": {
+      "apiName": "initiate-member-relay",
+      "description": "Creates a new relay record for a consenting member, establishing consent scope and linking to the target procedure.",
+      "displayName": "Initiate Member Relay",
+      "operations": [
+        {
+          "objectTypeApiName": "MemberRelayRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "consentScope": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConsentScope",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "initiatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "InitiatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "isSelfSubmit": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsSelfSubmit",
+          "required": false,
+          "typeClasses": []
+        },
+        "memberDid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MemberDid",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "relayStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RelayStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.initiate-member-relay",
+      "status": "ACTIVE"
+    },
+    "relay-document-submission": {
+      "apiName": "relay-document-submission",
+      "description": "Relays a member's document submission through the appropriate procedure channel, applying governance gate checks.",
+      "displayName": "Relay Document Submission",
+      "operations": [
+        {
+          "objectTypeApiName": "RelaySubmission",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceGateLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "GovernanceGateLevel",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isProxySubmission": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsProxySubmission",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "submissionChannel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SubmissionChannel",
+          "required": true,
+          "typeClasses": []
+        },
+        "submissionDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "SubmissionDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.relay-document-submission",
+      "status": "ACTIVE"
+    },
+    "sign-guidance-publication": {
+      "apiName": "sign-guidance-publication",
+      "description": "Cryptographically signs a dry-run guidance publication using the actor's self-custodied mesh-runtime key.",
+      "displayName": "Sign Guidance Publication",
+      "operations": [
+        {
+          "objectTypeApiName": "GuidancePublication",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isDryRun": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsDryRun",
+          "required": true,
+          "typeClasses": []
+        },
+        "isSigned": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsSigned",
+          "required": true,
+          "typeClasses": []
+        },
+        "meshTopic": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MeshTopic",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "publicationDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PublicationDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "publicationStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicationStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceCitations": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceCitations",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.sign-guidance-publication",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-toritsugi under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "DocumentChecklist": {
+    "DocumentChecklistItem": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -952,17 +1318,17 @@
           "cardinality": "ONE",
           "displayName": "procedureDefinition",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ProcedureDefinition.procedure-document-checklist.DocumentChecklist",
+          "linkTypeRid": "ri.ProcedureDefinition.procedure-checklist-items.DocumentChecklistItem",
           "objectTypeApiName": "ProcedureDefinition",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "DocumentChecklist",
+        "apiName": "DocumentChecklistItem",
         "datasources": [],
-        "description": "A checklist of required documents (必要書類) assembled for a specific procedure and member.",
-        "displayName": "Document Checklist",
+        "description": "An individual required document or form (必要書類/様式) associated with a procedure, tracking its status and format requirements.",
+        "displayName": "Document Checklist Item",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -971,12 +1337,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DocumentChecklistItem.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.DocumentChecklist.createdAt",
+            "rid": "ri.DocumentChecklistItem.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "documentFormat": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DocumentFormat",
+            "rid": "ri.DocumentChecklistItem.documentFormat",
             "status": {
               "type": "active"
             },
@@ -988,19 +1378,7 @@
               "type": "string"
             },
             "displayName": "DocumentName",
-            "rid": "ri.DocumentChecklist.documentName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "documentType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DocumentType",
-            "rid": "ri.DocumentChecklist.documentType",
+            "rid": "ri.DocumentChecklistItem.documentName",
             "status": {
               "type": "active"
             },
@@ -1012,7 +1390,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.DocumentChecklist.egressPermitted",
+            "rid": "ri.DocumentChecklistItem.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1024,7 +1402,7 @@
               "type": "string"
             },
             "displayName": "EntityId",
-            "rid": "ri.DocumentChecklist.entityId",
+            "rid": "ri.DocumentChecklistItem.entityId",
             "status": {
               "type": "active"
             },
@@ -1036,7 +1414,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.DocumentChecklist.executionMode",
+            "rid": "ri.DocumentChecklistItem.executionMode",
             "status": {
               "type": "active"
             },
@@ -1048,31 +1426,79 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.DocumentChecklist.governanceStatus",
+            "rid": "ri.DocumentChecklistItem.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isObtained": {
+          "isMandatory": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsObtained",
-            "rid": "ri.DocumentChecklist.isObtained",
+            "displayName": "IsMandatory",
+            "rid": "ri.DocumentChecklistItem.isMandatory",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "obtainedTimestamp": {
+          "isSubmitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsSubmitted",
+            "rid": "ri.DocumentChecklistItem.isSubmitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DocumentChecklistItem.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DocumentChecklistItem.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submissionMethod": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SubmissionMethod",
+            "rid": "ri.DocumentChecklistItem.submissionMethod",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ObtainedTimestamp",
-            "rid": "ri.DocumentChecklist.obtainedTimestamp",
+            "displayName": "SubmittedAt",
+            "rid": "ri.DocumentChecklistItem.submittedAt",
             "status": {
               "type": "active"
             },
@@ -1084,7 +1510,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.DocumentChecklist.updatedAt",
+            "rid": "ri.DocumentChecklistItem.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1096,7 +1522,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.DocumentChecklist.validationDigest",
+            "rid": "ri.DocumentChecklistItem.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1104,7 +1530,7 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.DocumentChecklist",
+        "rid": "ri.DocumentChecklistItem",
         "status": "ACTIVE",
         "titleProperty": "entityId"
       },
@@ -1113,7 +1539,7 @@
     "EligibilityAssessment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1122,12 +1548,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "relaySession",
+          "apiName": "procedureDefinition",
           "cardinality": "ONE",
-          "displayName": "relaySession",
+          "displayName": "procedureDefinition",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RelaySession.session-eligibility-assessment.EligibilityAssessment",
-          "objectTypeApiName": "RelaySession",
+          "linkTypeRid": "ri.ProcedureDefinition.procedure-eligibility-assessments.EligibilityAssessment",
+          "objectTypeApiName": "ProcedureDefinition",
           "status": "ACTIVE"
         }
       ],
@@ -1135,7 +1561,7 @@
         "aliases": [],
         "apiName": "EligibilityAssessment",
         "datasources": [],
-        "description": "An assessment of whether a member may be eligible for a specific benefit or procedure (制度/給付).",
+        "description": "An assessment of a member's eligibility for a specific procedure or benefit, including matched criteria and confidence.",
         "displayName": "Eligibility Assessment",
         "icon": {
           "color": "#2D72D2",
@@ -1145,24 +1571,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "assessedTimestamp": {
+          "assessmentDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "AssessedTimestamp",
-            "rid": "ri.EligibilityAssessment.assessedTimestamp",
+            "displayName": "AssessmentDate",
+            "rid": "ri.EligibilityAssessment.assessmentDate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "benefitName": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BenefitName",
-            "rid": "ri.EligibilityAssessment.benefitName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EligibilityAssessment.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1253,12 +1679,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceProcedureId": {
+          "matchedCriteria": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceProcedureId",
-            "rid": "ri.EligibilityAssessment.sourceProcedureId",
+            "displayName": "MatchedCriteria",
+            "rid": "ri.EligibilityAssessment.matchedCriteria",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EligibilityAssessment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EligibilityAssessment.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceProcedureCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceProcedureCode",
+            "rid": "ri.EligibilityAssessment.sourceProcedureCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "unmatchedCriteria": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "UnmatchedCriteria",
+            "rid": "ri.EligibilityAssessment.unmatchedCriteria",
             "status": {
               "type": "active"
             },
@@ -1296,10 +1770,10 @@
       },
       "sharedPropertyTypeMapping": {}
     },
-    "GuidanceRecord": {
+    "GuidancePublication": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1312,17 +1786,17 @@
           "cardinality": "ONE",
           "displayName": "procedureDefinition",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ProcedureDefinition.procedure-guidance-record.GuidanceRecord",
+          "linkTypeRid": "ri.ProcedureDefinition.procedure-guidance-publications.GuidancePublication",
           "objectTypeApiName": "ProcedureDefinition",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "GuidanceRecord",
+        "apiName": "GuidancePublication",
         "datasources": [],
-        "description": "A source-cited aggregate guidance or relay record published by the toritsugi actor (self-publication backlog).",
-        "displayName": "Guidance Record",
+        "description": "A self-published guidance or relay record drafted by the toritsugi actor, tracked through dry-run and signed publication states.",
+        "displayName": "Guidance Publication",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1331,12 +1805,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GuidancePublication.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.GuidanceRecord.createdAt",
+            "rid": "ri.GuidancePublication.createdAt",
             "status": {
               "type": "active"
             },
@@ -1348,7 +1834,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.GuidanceRecord.egressPermitted",
+            "rid": "ri.GuidancePublication.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1360,7 +1846,7 @@
               "type": "string"
             },
             "displayName": "EntityId",
-            "rid": "ri.GuidanceRecord.entityId",
+            "rid": "ri.GuidancePublication.entityId",
             "status": {
               "type": "active"
             },
@@ -1372,7 +1858,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.GuidanceRecord.executionMode",
+            "rid": "ri.GuidancePublication.executionMode",
             "status": {
               "type": "active"
             },
@@ -1384,19 +1870,19 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.GuidanceRecord.governanceStatus",
+            "rid": "ri.GuidancePublication.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublished": {
+          "isDryRun": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPublished",
-            "rid": "ri.GuidanceRecord.isPublished",
+            "displayName": "IsDryRun",
+            "rid": "ri.GuidancePublication.isDryRun",
             "status": {
               "type": "active"
             },
@@ -1408,31 +1894,67 @@
               "type": "boolean"
             },
             "displayName": "IsSigned",
-            "rid": "ri.GuidanceRecord.isSigned",
+            "rid": "ri.GuidancePublication.isSigned",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publishedTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "PublishedTimestamp",
-            "rid": "ri.GuidanceRecord.publishedTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "recordContent": {
+          "meshTopic": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RecordContent",
-            "rid": "ri.GuidanceRecord.recordContent",
+            "displayName": "MeshTopic",
+            "rid": "ri.GuidancePublication.meshTopic",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GuidancePublication.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PublicationDate",
+            "rid": "ri.GuidancePublication.publicationDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "publicationStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicationStatus",
+            "rid": "ri.GuidancePublication.publicationStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GuidancePublication.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1444,7 +1966,7 @@
               "type": "string"
             },
             "displayName": "SourceCitations",
-            "rid": "ri.GuidanceRecord.sourceCitations",
+            "rid": "ri.GuidancePublication.sourceCitations",
             "status": {
               "type": "active"
             },
@@ -1456,7 +1978,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.GuidanceRecord.updatedAt",
+            "rid": "ri.GuidancePublication.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1468,7 +1990,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.GuidanceRecord.validationDigest",
+            "rid": "ri.GuidancePublication.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1476,16 +1998,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.GuidanceRecord",
+        "rid": "ri.GuidancePublication",
         "status": "ACTIVE",
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "MemberProfile": {
+    "MemberRelayRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1494,28 +2016,46 @@
       },
       "linkTypes": [
         {
-          "apiName": "procedureDefinitions",
+          "apiName": "procedureDefinition",
           "cardinality": "MANY",
-          "displayName": "procedureDefinitions",
-          "linkTypeRid": "ri.MemberProfile.member-procedure-relay.ProcedureDefinition",
+          "displayName": "procedureDefinition",
+          "linkTypeRid": "ri.MemberRelayRecord.member-relay-procedure.ProcedureDefinition",
           "objectTypeApiName": "ProcedureDefinition",
           "status": "ACTIVE"
         },
         {
-          "apiName": "relaySessions",
+          "apiName": "relaySubmissions",
           "cardinality": "MANY",
-          "displayName": "relaySessions",
-          "linkTypeRid": "ri.MemberProfile.member-relay-session.RelaySession",
-          "objectTypeApiName": "RelaySession",
+          "displayName": "relaySubmissions",
+          "linkTypeRid": "ri.MemberRelayRecord.member-relay-submissions.RelaySubmission",
+          "objectTypeApiName": "RelaySubmission",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.toritsugi-procedure-concierge-to-repository-anchor.MemberRelayRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.toritsugi-procedure-concierge-to-canonical-parent.MemberRelayRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "MemberProfile",
+        "apiName": "MemberRelayRecord",
         "datasources": [],
-        "description": "A consenting member whose identity and eligibility context are relayed through toritsugi procedures.",
-        "displayName": "Member Profile",
+        "description": "A consented member's relay session through a government procedure, tracking the member's identity, consent scope, and relay status.",
+        "displayName": "Member Relay Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1524,12 +2064,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "consentTimestamp": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MemberRelayRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ConsentTimestamp",
-            "rid": "ri.MemberProfile.consentTimestamp",
+            "displayName": "CompletedAt",
+            "rid": "ri.MemberRelayRecord.completedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "consentScope": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConsentScope",
+            "rid": "ri.MemberRelayRecord.consentScope",
             "status": {
               "type": "active"
             },
@@ -1541,19 +2105,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.MemberProfile.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "displayName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DisplayName",
-            "rid": "ri.MemberProfile.displayName",
+            "rid": "ri.MemberRelayRecord.createdAt",
             "status": {
               "type": "active"
             },
@@ -1565,7 +2117,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.MemberProfile.egressPermitted",
+            "rid": "ri.MemberRelayRecord.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1577,7 +2129,7 @@
               "type": "string"
             },
             "displayName": "EntityId",
-            "rid": "ri.MemberProfile.entityId",
+            "rid": "ri.MemberRelayRecord.entityId",
             "status": {
               "type": "active"
             },
@@ -1589,7 +2141,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.MemberProfile.executionMode",
+            "rid": "ri.MemberRelayRecord.executionMode",
             "status": {
               "type": "active"
             },
@@ -1601,31 +2153,79 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.MemberProfile.governanceStatus",
+            "rid": "ri.MemberRelayRecord.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "initiatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "InitiatedAt",
+            "rid": "ri.MemberRelayRecord.initiatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isSelfSubmit": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.MemberProfile.isActive",
+            "displayName": "IsSelfSubmit",
+            "rid": "ri.MemberRelayRecord.isSelfSubmit",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jurisdictionCode": {
+          "memberDid": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JurisdictionCode",
-            "rid": "ri.MemberProfile.jurisdictionCode",
+            "displayName": "MemberDid",
+            "rid": "ri.MemberRelayRecord.memberDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MemberRelayRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "relayStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RelayStatus",
+            "rid": "ri.MemberRelayRecord.relayStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MemberRelayRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1637,7 +2237,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.MemberProfile.updatedAt",
+            "rid": "ri.MemberRelayRecord.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1649,7 +2249,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.MemberProfile.validationDigest",
+            "rid": "ri.MemberRelayRecord.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1657,7 +2257,7 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.MemberProfile",
+        "rid": "ri.MemberRelayRecord",
         "status": "ACTIVE",
         "titleProperty": "entityId"
       },
@@ -1666,7 +2266,7 @@
     "ProcedureDefinition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1675,28 +2275,36 @@
       },
       "linkTypes": [
         {
-          "apiName": "memberProfiles",
+          "apiName": "memberRelayRecords",
           "cardinality": "ONE",
-          "displayName": "memberProfiles",
+          "displayName": "memberRelayRecords",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MemberProfile.member-procedure-relay.ProcedureDefinition",
-          "objectTypeApiName": "MemberProfile",
+          "linkTypeRid": "ri.MemberRelayRecord.member-relay-procedure.ProcedureDefinition",
+          "objectTypeApiName": "MemberRelayRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "documentChecklists",
+          "apiName": "checklistItems",
           "cardinality": "MANY",
-          "displayName": "documentChecklists",
-          "linkTypeRid": "ri.ProcedureDefinition.procedure-document-checklist.DocumentChecklist",
-          "objectTypeApiName": "DocumentChecklist",
+          "displayName": "checklistItems",
+          "linkTypeRid": "ri.ProcedureDefinition.procedure-checklist-items.DocumentChecklistItem",
+          "objectTypeApiName": "DocumentChecklistItem",
           "status": "ACTIVE"
         },
         {
-          "apiName": "guidanceRecords",
+          "apiName": "eligibilityAssessments",
           "cardinality": "MANY",
-          "displayName": "guidanceRecords",
-          "linkTypeRid": "ri.ProcedureDefinition.procedure-guidance-record.GuidanceRecord",
-          "objectTypeApiName": "GuidanceRecord",
+          "displayName": "eligibilityAssessments",
+          "linkTypeRid": "ri.ProcedureDefinition.procedure-eligibility-assessments.EligibilityAssessment",
+          "objectTypeApiName": "EligibilityAssessment",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "guidancePublications",
+          "cardinality": "MANY",
+          "displayName": "guidancePublications",
+          "linkTypeRid": "ri.ProcedureDefinition.procedure-guidance-publications.GuidancePublication",
+          "objectTypeApiName": "GuidancePublication",
           "status": "ACTIVE"
         }
       ],
@@ -1704,7 +2312,7 @@
         "aliases": [],
         "apiName": "ProcedureDefinition",
         "datasources": [],
-        "description": "A coded government procedure sourced from lex/ EDN files, containing name, authority, required documents, and legal basis.",
+        "description": "A coded government or municipal procedure including its authority, required documents, and step-by-step guidance.",
         "displayName": "Procedure Definition",
         "icon": {
           "color": "#2D72D2",
@@ -1714,6 +2322,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProcedureDefinition.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1750,12 +2370,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "estimatedDurationMinutes": {
+          "estimatedDurationDays": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "EstimatedDurationMinutes",
-            "rid": "ri.ProcedureDefinition.estimatedDurationMinutes",
+            "displayName": "EstimatedDurationDays",
+            "rid": "ri.ProcedureDefinition.estimatedDurationDays",
             "status": {
               "type": "active"
             },
@@ -1798,12 +2418,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jurisdictionScope": {
+          "jurisdictionCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JurisdictionScope",
-            "rid": "ri.ProcedureDefinition.jurisdictionScope",
+            "displayName": "JurisdictionCode",
+            "rid": "ri.ProcedureDefinition.jurisdictionCode",
             "status": {
               "type": "active"
             },
@@ -1822,12 +2442,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProcedureDefinition.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "procedureCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProcedureCode",
+            "rid": "ri.ProcedureDefinition.procedureCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "procedureName": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ProcedureName",
             "rid": "ri.ProcedureDefinition.procedureName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProcedureDefinition.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1865,10 +2521,10 @@
       },
       "sharedPropertyTypeMapping": {}
     },
-    "RelaySession": {
+    "RelaySubmission": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1877,29 +2533,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "memberProfile",
+          "apiName": "memberRelayRecord",
           "cardinality": "ONE",
-          "displayName": "memberProfile",
+          "displayName": "memberRelayRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MemberProfile.member-relay-session.RelaySession",
-          "objectTypeApiName": "MemberProfile",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "eligibilityAssessments",
-          "cardinality": "MANY",
-          "displayName": "eligibilityAssessments",
-          "linkTypeRid": "ri.RelaySession.session-eligibility-assessment.EligibilityAssessment",
-          "objectTypeApiName": "EligibilityAssessment",
+          "linkTypeRid": "ri.MemberRelayRecord.member-relay-submissions.RelaySubmission",
+          "objectTypeApiName": "MemberRelayRecord",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "RelaySession",
+        "apiName": "RelaySubmission",
         "datasources": [],
-        "description": "An active relay session where toritsugi guides a member through a procedure (案内 + 伴走 + 本人提出支援).",
-        "displayName": "Relay Session",
+        "description": "A submission relayed on behalf of a member through a government procedure, tracking the submission lifecycle and governance gates.",
+        "displayName": "Relay Submission",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1908,12 +2556,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "completedTimestamp": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CompletedTimestamp",
-            "rid": "ri.RelaySession.completedTimestamp",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RelaySubmission.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1925,7 +2573,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.RelaySession.createdAt",
+            "rid": "ri.RelaySubmission.createdAt",
             "status": {
               "type": "active"
             },
@@ -1937,7 +2585,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.RelaySession.egressPermitted",
+            "rid": "ri.RelaySubmission.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1949,7 +2597,7 @@
               "type": "string"
             },
             "displayName": "EntityId",
-            "rid": "ri.RelaySession.entityId",
+            "rid": "ri.RelaySubmission.entityId",
             "status": {
               "type": "active"
             },
@@ -1961,7 +2609,19 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.RelaySession.executionMode",
+            "rid": "ri.RelaySubmission.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceGateLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "GovernanceGateLevel",
+            "rid": "ri.RelaySubmission.governanceGateLevel",
             "status": {
               "type": "active"
             },
@@ -1973,55 +2633,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.RelaySession.governanceStatus",
+            "rid": "ri.RelaySubmission.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSelfSubmitMode": {
+          "isProxySubmission": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsSelfSubmitMode",
-            "rid": "ri.RelaySession.isSelfSubmitMode",
+            "displayName": "IsProxySubmission",
+            "rid": "ri.RelaySubmission.isProxySubmission",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "relayDepth": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "RelayDepth",
-            "rid": "ri.RelaySession.relayDepth",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sessionStatus": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SessionStatus",
-            "rid": "ri.RelaySession.sessionStatus",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RelaySubmission.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startedTimestamp": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RelaySubmission.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submissionChannel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SubmissionChannel",
+            "rid": "ri.RelaySubmission.submissionChannel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submissionDate": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "StartedTimestamp",
-            "rid": "ri.RelaySession.startedTimestamp",
+            "displayName": "SubmissionDate",
+            "rid": "ri.RelaySubmission.submissionDate",
             "status": {
               "type": "active"
             },
@@ -2033,7 +2705,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.RelaySession.updatedAt",
+            "rid": "ri.RelaySubmission.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2045,7 +2717,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.RelaySession.validationDigest",
+            "rid": "ri.RelaySubmission.validationDigest",
             "status": {
               "type": "active"
             },
@@ -2053,59 +2725,181 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.RelaySession",
+        "rid": "ri.RelaySubmission",
         "status": "ACTIVE",
         "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "toritsugiProcedureConciergeGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "toritsugiProcedureConciergeGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.toritsugi-procedure-concierge-to-repository-anchor.MemberRelayRecord",
+          "objectTypeApiName": "MemberRelayRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "toritsugiProcedureConciergeDomainItems",
+          "cardinality": "MANY",
+          "displayName": "toritsugiProcedureConciergeDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.toritsugi-procedure-concierge-to-canonical-parent.MemberRelayRecord",
+          "objectTypeApiName": "MemberRelayRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiToritsugi",
-    "description": "Ontology for the toritsugi actor that relays consenting members through government and municipal procedures, tracking eligibility, document checklists, and relay sessions across jurisdictions.",
-    "displayName": "Toritsugi Procedure Concierge Ontology",
+    "description": "Ontology for the toritsugi actor that relays consenting members through government and municipal procedures, tracking eligibility, document checklists, and relay submissions across jurisdictions.",
+    "displayName": "Toritsugi Procedure Concierge",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-toritsugi-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
