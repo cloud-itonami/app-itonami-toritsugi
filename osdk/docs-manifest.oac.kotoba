@@ -1,0 +1,48 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-toritsugi
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.toritsugiprocedureconcierge.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-toritsugi")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 6)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 4172)
+    (:md/sha256 "f99f91ad4015d537d8d456debbce46570ab75ae112063a3184ef5d8d9de0eda0"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "COVERAGE.md")
+    (:md/role :doc)
+    (:md/bytes 1690)
+    (:md/sha256 "35bda7e1affac3bb669ed1c693156be7d9afade347ef2bcc9868be83fb4effd8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 34450)
+    (:md/sha256 "eeea2d2bf5a513794e23192d8fd284233df7e4b1e4a51597d2614f7031865701"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 5981)
+    (:md/sha256 "6b8deb56d3aa98afb0acc309f97fa472cd915b44175a3d392fdae7c22c22d584"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "registry/SCALING.md")
+    (:md/role :doc)
+    (:md/bytes 6242)
+    (:md/sha256 "1e14e5dc7e228050e7125533e7f153f0fd915c8bf0db5fc2a33a1a668cdeed83"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "registry/VERIFICATION.md")
+    (:md/role :doc)
+    (:md/bytes 5015)
+    (:md/sha256 "8183241fd9c290ec1d4af18baa8af13bcd6c300965c62ee771f5da38127f5f91"))
+
+)

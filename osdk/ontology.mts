@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,73 +34,119 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-toritsugi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objMemberProfile = defineObject({
-  apiName: "MemberProfile",
-  displayName: "Member Profile",
-  pluralDisplayName: "Member Profiles",
-  description: "A consenting member whose identity and eligibility context are relayed through toritsugi procedures.",
+export const objMemberRelayRecord = defineObject({
+  apiName: "MemberRelayRecord",
+  displayName: "Member Relay Record",
+  pluralDisplayName: "Member Relay Records",
+  description: "A consented member's relay session through a government procedure, tracking the member's identity, consent scope, and relay status.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    displayName: str(),
-    jurisdictionCode: str(),
-    consentTimestamp: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    memberDid: str(),
+    consentScope: str(),
+    relayStatus: str(),
+    initiatedAt: ts(),
+    completedAt: ts(),
+    isSelfSubmit: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,68 +156,53 @@ export const objProcedureDefinition = defineObject({
   apiName: "ProcedureDefinition",
   displayName: "Procedure Definition",
   pluralDisplayName: "Procedure Definitions",
-  description: "A coded government procedure sourced from lex/ EDN files, containing name, authority, required documents, and legal basis.",
+  description: "A coded government or municipal procedure including its authority, required documents, and step-by-step guidance.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    procedureCode: str(),
+    jurisdictionCode: str(),
     procedureName: str(),
     issuingAuthority: str(),
     legalBasis: str(),
-    jurisdictionScope: str(),
-    estimatedDurationMinutes: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    estimatedDurationDays: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objDocumentChecklist = defineObject({
-  apiName: "DocumentChecklist",
-  displayName: "Document Checklist",
-  pluralDisplayName: "Document Checklists",
-  description: "A checklist of required documents (必要書類) assembled for a specific procedure and member.",
+export const objDocumentChecklistItem = defineObject({
+  apiName: "DocumentChecklistItem",
+  displayName: "Document Checklist Item",
+  pluralDisplayName: "Document Checklist Items",
+  description: "An individual required document or form (必要書類/様式) associated with a procedure, tracking its status and format requirements.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     documentName: str(),
-    documentType: str(),
-    isObtained: bool(),
-    obtainedTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objRelaySession = defineObject({
-  apiName: "RelaySession",
-  displayName: "Relay Session",
-  pluralDisplayName: "Relay Sessions",
-  description: "An active relay session where toritsugi guides a member through a procedure (案内 + 伴走 + 本人提出支援).",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    sessionStatus: str(),
-    startedTimestamp: ts(),
-    completedTimestamp: ts(),
-    isSelfSubmitMode: bool(),
-    relayDepth: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    documentFormat: str(),
+    isMandatory: bool(),
+    submissionMethod: str(),
+    isSubmitted: bool(),
+    submittedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -178,86 +212,120 @@ export const objEligibilityAssessment = defineObject({
   apiName: "EligibilityAssessment",
   displayName: "Eligibility Assessment",
   pluralDisplayName: "Eligibility Assessments",
-  description: "An assessment of whether a member may be eligible for a specific benefit or procedure (制度/給付).",
+  description: "An assessment of a member's eligibility for a specific procedure or benefit, including matched criteria and confidence.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    benefitName: str(),
+    assessmentDate: ts(),
     isEligible: bool(),
     confidenceScore: dbl(),
-    assessedTimestamp: ts(),
-    sourceProcedureId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    matchedCriteria: str(),
+    unmatchedCriteria: str(),
+    sourceProcedureCode: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objGuidanceRecord = defineObject({
-  apiName: "GuidanceRecord",
-  displayName: "Guidance Record",
-  pluralDisplayName: "Guidance Records",
-  description: "A source-cited aggregate guidance or relay record published by the toritsugi actor (self-publication backlog).",
+export const objRelaySubmission = defineObject({
+  apiName: "RelaySubmission",
+  displayName: "Relay Submission",
+  pluralDisplayName: "Relay Submissions",
+  description: "A submission relayed on behalf of a member through a government procedure, tracking the submission lifecycle and governance gates.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    recordContent: str(),
-    isPublished: bool(),
-    publishedTimestamp: ts(),
-    sourceCitations: str(),
-    isSigned: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    submissionDate: ts(),
+    submissionChannel: str(),
+    governanceGateLevel: int(),
+    isProxySubmission: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkMemberProcedureRelay = defineLink({
-  apiName: "memberProcedureRelay",
+export const objGuidancePublication = defineObject({
+  apiName: "GuidancePublication",
+  displayName: "Guidance Publication",
+  pluralDisplayName: "Guidance Publications",
+  description: "A self-published guidance or relay record drafted by the toritsugi actor, tracked through dry-run and signed publication states.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    publicationDate: ts(),
+    isSigned: bool(),
+    isDryRun: bool(),
+    sourceCitations: str(),
+    meshTopic: str(),
+    publicationStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkMemberRelayProcedure = defineLink({
+  apiName: "memberRelayProcedure",
   one: {
-    object: objMemberProfile,
+    object: objMemberRelayRecord,
     metadata: {
-      apiName: "procedureDefinitions",
-      displayName: "procedureDefinitions",
-      pluralDisplayName: "procedureDefinitions",
+      apiName: "procedureDefinition",
+      displayName: "procedureDefinition",
+      pluralDisplayName: "procedureDefinition",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objProcedureDefinition,
     metadata: {
-      apiName: "memberProfiles",
-      displayName: "memberProfiles",
-      pluralDisplayName: "memberProfiles",
+      apiName: "memberRelayRecords",
+      displayName: "memberRelayRecords",
+      pluralDisplayName: "memberRelayRecords",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProcedureDocumentChecklist = defineLink({
-  apiName: "procedureDocumentChecklist",
+export const linkProcedureChecklistItems = defineLink({
+  apiName: "procedureChecklistItems",
   one: {
     object: objProcedureDefinition,
     metadata: {
-      apiName: "documentChecklists",
-      displayName: "documentChecklists",
-      pluralDisplayName: "documentChecklists",
+      apiName: "checklistItems",
+      displayName: "checklistItems",
+      pluralDisplayName: "checklistItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objDocumentChecklist,
+    object: objDocumentChecklistItem,
     metadata: {
       apiName: "procedureDefinition",
       displayName: "procedureDefinition",
@@ -268,33 +336,10 @@ export const linkProcedureDocumentChecklist = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkMemberRelaySession = defineLink({
-  apiName: "memberRelaySession",
+export const linkProcedureEligibilityAssessments = defineLink({
+  apiName: "procedureEligibilityAssessments",
   one: {
-    object: objMemberProfile,
-    metadata: {
-      apiName: "relaySessions",
-      displayName: "relaySessions",
-      pluralDisplayName: "relaySessions",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objRelaySession,
-    metadata: {
-      apiName: "memberProfile",
-      displayName: "memberProfile",
-      pluralDisplayName: "memberProfile",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkSessionEligibilityAssessment = defineLink({
-  apiName: "sessionEligibilityAssessment",
-  one: {
-    object: objRelaySession,
+    object: objProcedureDefinition,
     metadata: {
       apiName: "eligibilityAssessments",
       displayName: "eligibilityAssessments",
@@ -305,28 +350,51 @@ export const linkSessionEligibilityAssessment = defineLink({
   toMany: {
     object: objEligibilityAssessment,
     metadata: {
-      apiName: "relaySession",
-      displayName: "relaySession",
-      pluralDisplayName: "relaySession",
+      apiName: "procedureDefinition",
+      displayName: "procedureDefinition",
+      pluralDisplayName: "procedureDefinition",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProcedureGuidanceRecord = defineLink({
-  apiName: "procedureGuidanceRecord",
+export const linkMemberRelaySubmissions = defineLink({
+  apiName: "memberRelaySubmissions",
   one: {
-    object: objProcedureDefinition,
+    object: objMemberRelayRecord,
     metadata: {
-      apiName: "guidanceRecords",
-      displayName: "guidanceRecords",
-      pluralDisplayName: "guidanceRecords",
+      apiName: "relaySubmissions",
+      displayName: "relaySubmissions",
+      pluralDisplayName: "relaySubmissions",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objGuidanceRecord,
+    object: objRelaySubmission,
+    metadata: {
+      apiName: "memberRelayRecord",
+      displayName: "memberRelayRecord",
+      pluralDisplayName: "memberRelayRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkProcedureGuidancePublications = defineLink({
+  apiName: "procedureGuidancePublications",
+  one: {
+    object: objProcedureDefinition,
+    metadata: {
+      apiName: "guidancePublications",
+      displayName: "guidancePublications",
+      pluralDisplayName: "guidancePublications",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objGuidancePublication,
     metadata: {
       apiName: "procedureDefinition",
       displayName: "procedureDefinition",
@@ -337,17 +405,63 @@ export const linkProcedureGuidanceRecord = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionInitiateRelaySession = defineCreateObjectAction({
-  objectType: objRelaySession,
-  apiName: "initiate-relay-session",
-  displayName: "Initiate Relay Session",
-  description: "Start a new relay session for a member, surfacing eligible procedures and beginning the 案内 + 伴走 flow.",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "toritsugiProcedureConciergeToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "toritsugiProcedureConciergeGovernedRecords",
+      displayName: "toritsugiProcedureConciergeGovernedRecords",
+      pluralDisplayName: "toritsugiProcedureConciergeGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMemberRelayRecord,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "toritsugiProcedureConciergeToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "toritsugiProcedureConciergeDomainItems",
+      displayName: "toritsugiProcedureConciergeDomainItems",
+      pluralDisplayName: "toritsugiProcedureConciergeDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objMemberRelayRecord,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionInitiateMemberRelay = defineCreateObjectAction({
+  objectType: objMemberRelayRecord,
+  apiName: "initiate-member-relay",
+  displayName: "Initiate Member Relay",
+  description: "Creates a new relay record for a consenting member, establishing consent scope and linking to the target procedure.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sessionStatus: reqStr(),
-    startedTimestamp: reqTs(),
-    completedTimestamp: reqTs(),
+    memberDid: reqStr(),
+    consentScope: reqStr(),
+    relayStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -360,11 +474,11 @@ export const actionAssessMemberEligibility = defineCreateObjectAction({
   objectType: objEligibilityAssessment,
   apiName: "assess-member-eligibility",
   displayName: "Assess Member Eligibility",
-  description: "Evaluate a member's eligibility for a specific benefit or procedure based on jurisdiction and profile data.",
+  description: "Runs an eligibility assessment for a member against a procedure's criteria, producing a confidence-scored determination.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    benefitName: reqStr(),
+    assessmentDate: reqTs(),
     isEligible: reqBool(),
     confidenceScore: reqDbl(),
     egressPermitted: reqBool(),
@@ -375,17 +489,17 @@ export const actionAssessMemberEligibility = defineCreateObjectAction({
   },
 });
 
-export const actionAssembleDocumentChecklist = defineCreateObjectAction({
-  objectType: objDocumentChecklist,
-  apiName: "assemble-document-checklist",
-  displayName: "Assemble Document Checklist",
-  description: "Generate the 必要書類 checklist for a member based on the selected procedure definition.",
+export const actionRelayDocumentSubmission = defineCreateObjectAction({
+  objectType: objRelaySubmission,
+  apiName: "relay-document-submission",
+  displayName: "Relay Document Submission",
+  description: "Relays a member's document submission through the appropriate procedure channel, applying governance gate checks.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    documentName: reqStr(),
-    documentType: reqStr(),
-    isObtained: reqBool(),
+    submissionDate: reqTs(),
+    submissionChannel: reqStr(),
+    governanceGateLevel: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -394,17 +508,17 @@ export const actionAssembleDocumentChecklist = defineCreateObjectAction({
   },
 });
 
-export const actionPublishGuidanceRecord = defineCreateObjectAction({
-  objectType: objGuidanceRecord,
-  apiName: "publish-guidance-record",
-  displayName: "Publish Guidance Record",
-  description: "Sign and emit a guidance record to the mesh (gated at Council Lv6+; R0 = dry-run only).",
+export const actionDraftGuidancePublication = defineCreateObjectAction({
+  objectType: objGuidancePublication,
+  apiName: "draft-guidance-publication",
+  displayName: "Draft Guidance Publication",
+  description: "Creates a dry-run guidance publication draft with source citations, pending Council-level signing.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    recordContent: reqStr(),
-    isPublished: reqBool(),
-    publishedTimestamp: reqTs(),
+    publicationDate: reqTs(),
+    isSigned: reqBool(),
+    isDryRun: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -413,17 +527,36 @@ export const actionPublishGuidanceRecord = defineCreateObjectAction({
   },
 });
 
-export const actionCompleteRelaySession = defineCreateObjectAction({
-  objectType: objRelaySession,
-  apiName: "complete-relay-session",
-  displayName: "Complete Relay Session",
-  description: "Mark a relay session as completed after the member has successfully submitted their procedure.",
+export const actionSignGuidancePublication = defineCreateObjectAction({
+  objectType: objGuidancePublication,
+  apiName: "sign-guidance-publication",
+  displayName: "Sign Guidance Publication",
+  description: "Cryptographically signs a dry-run guidance publication using the actor's self-custodied mesh-runtime key.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sessionStatus: reqStr(),
-    startedTimestamp: reqTs(),
-    completedTimestamp: reqTs(),
+    publicationDate: reqTs(),
+    isSigned: reqBool(),
+    isDryRun: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionCompleteMemberRelay = defineCreateObjectAction({
+  objectType: objMemberRelayRecord,
+  apiName: "complete-member-relay",
+  displayName: "Complete Member Relay",
+  description: "Marks a member relay record as completed, recording the completion timestamp and final status.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    memberDid: reqStr(),
+    consentScope: reqStr(),
+    relayStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

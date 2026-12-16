@@ -15,17 +15,22 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DocumentChecklist {
+export namespace DocumentChecklistItem {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'documentFormat'
     | 'documentName'
-    | 'documentType'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isObtained'
-    | 'obtainedTimestamp'
+    | 'isMandatory'
+    | 'isSubmitted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'submissionMethod'
+    | 'submittedAt'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -37,21 +42,27 @@ export namespace DocumentChecklist {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DocumentName'
+     *   display name: 'DocumentFormat'
      */
-    readonly documentName: $PropType['string'] | undefined;
+    readonly documentFormat: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DocumentType'
+     *   display name: 'DocumentName'
      */
-    readonly documentType: $PropType['string'] | undefined;
+    readonly documentName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +90,39 @@ export namespace DocumentChecklist {
     /**
      *   property status: active
      *
-     *   display name: 'IsObtained'
+     *   display name: 'IsMandatory'
      */
-    readonly isObtained: $PropType['boolean'] | undefined;
+    readonly isMandatory: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObtainedTimestamp'
+     *   display name: 'IsSubmitted'
      */
-    readonly obtainedTimestamp: $PropType['timestamp'] | undefined;
+    readonly isSubmitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubmissionMethod'
+     */
+    readonly submissionMethod: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubmittedAt'
+     */
+    readonly submittedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -103,35 +138,35 @@ export namespace DocumentChecklist {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DocumentChecklist, DocumentChecklist.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<DocumentChecklistItem, DocumentChecklistItem.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DocumentChecklist.Props = keyof DocumentChecklist.Props,
-  > = $Osdk.Instance<DocumentChecklist, OPTIONS, K>;
+    K extends keyof DocumentChecklistItem.Props = keyof DocumentChecklistItem.Props,
+  > = $Osdk.Instance<DocumentChecklistItem, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DocumentChecklist.Props = keyof DocumentChecklist.Props,
+    K extends keyof DocumentChecklistItem.Props = keyof DocumentChecklistItem.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DocumentChecklist extends $ObjectTypeDefinition {
+export interface DocumentChecklistItem extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DocumentChecklist';
+  apiName: 'DocumentChecklistItem';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DocumentChecklist.ObjectSet;
-    props: DocumentChecklist.Props;
-    linksType: DocumentChecklist.Links;
-    strictProps: DocumentChecklist.StrictProps;
+    objectSet: DocumentChecklistItem.ObjectSet;
+    props: DocumentChecklistItem.Props;
+    linksType: DocumentChecklistItem.Links;
+    strictProps: DocumentChecklistItem.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'DocumentChecklist';
-    description: 'A checklist of required documents (必要書類) assembled for a specific procedure and member.';
-    displayName: 'Document Checklist';
+    apiName: 'DocumentChecklistItem';
+    description: 'An individual required document or form (必要書類/様式) associated with a procedure, tracking its status and format requirements.';
+    displayName: 'Document Checklist Item';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,10 +174,10 @@ export interface DocumentChecklist extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       procedureDefinition: $ObjectMetadata.Link<ProcedureDefinition, false>;
@@ -154,21 +189,27 @@ export interface DocumentChecklist extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DocumentName'
+       *   display name: 'DocumentFormat'
        */
-      documentName: $PropertyDef<'string', 'nullable', 'single'>;
+      documentFormat: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DocumentType'
+       *   display name: 'DocumentName'
        */
-      documentType: $PropertyDef<'string', 'nullable', 'single'>;
+      documentName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +237,39 @@ export interface DocumentChecklist extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsObtained'
+       *   display name: 'IsMandatory'
        */
-      isObtained: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isMandatory: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObtainedTimestamp'
+       *   display name: 'IsSubmitted'
        */
-      obtainedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isSubmitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubmissionMethod'
+       */
+      submissionMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubmittedAt'
+       */
+      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,7 +283,7 @@ export interface DocumentChecklist extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.DocumentChecklist';
+    rid: 'ri.DocumentChecklistItem';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -226,13 +291,13 @@ export interface DocumentChecklist extends $ObjectTypeDefinition {
   };
 }
 
-export const DocumentChecklist = {
+export const DocumentChecklistItem = {
   type: 'object',
-  apiName: 'DocumentChecklist',
+  apiName: 'DocumentChecklistItem',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DocumentChecklist',
+    rid: 'ri.DocumentChecklistItem',
   },
-} satisfies DocumentChecklist & { internalDoNotUseMetadata: { rid: string } } as DocumentChecklist;
+} satisfies DocumentChecklistItem & { internalDoNotUseMetadata: { rid: string } } as DocumentChecklistItem;

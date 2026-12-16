@@ -8,14 +8,14 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace completeRelaySession {
+export namespace relayDocumentSubmission {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    completedTimestamp: {
-      displayName: 'CompletedTimestamp';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,32 +41,44 @@ export namespace completeRelaySession {
       nullable: false;
       type: 'string';
     };
+    governanceGateLevel: {
+      displayName: 'GovernanceGateLevel';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isSelfSubmitMode: {
-      displayName: 'IsSelfSubmitMode';
+    isProxySubmission: {
+      displayName: 'IsProxySubmission';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    relayDepth: {
-      displayName: 'RelayDepth';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    sessionStatus: {
-      displayName: 'SessionStatus';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    submissionChannel: {
+      displayName: 'SubmissionChannel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    startedTimestamp: {
-      displayName: 'StartedTimestamp';
+    submissionDate: {
+      displayName: 'SubmissionDate';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -86,10 +98,10 @@ export namespace completeRelaySession {
   };
 
   /**
-   * Mark a relay session as completed after the member has successfully submitted their procedure.
+   * Relays a member's document submission through the appropriate procedure channel, applying governance gate checks.
    */
   export interface Params {
-    readonly completedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,15 +111,19 @@ export namespace completeRelaySession {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly governanceGateLevel: ActionParam.PrimitiveType<'integer'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSelfSubmitMode?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isProxySubmission?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly relayDepth?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sessionStatus: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly startedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly submissionChannel: ActionParam.PrimitiveType<'string'>;
+
+    readonly submissionDate: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +133,70 @@ export namespace completeRelaySession {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a relay session as completed after the member has successfully submitted their procedure.
+     * Relays a member's document submission through the appropriate procedure channel, applying governance gate checks.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: completeRelaySession.Params,
+      args: relayDocumentSubmission.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<completeRelaySession.Params>,
+      args: ReadonlyArray<relayDocumentSubmission.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Mark a relay session as completed after the member has successfully submitted their procedure.
+ * Relays a member's document submission through the appropriate procedure channel, applying governance gate checks.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} completedTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"integer">} governanceGateLevel
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isSelfSubmitMode]
- * @param {ActionParam.PrimitiveType<"integer">} [relayDepth]
- * @param {ActionParam.PrimitiveType<"string">} sessionStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} startedTimestamp
+ * @param {ActionParam.PrimitiveType<"boolean">} [isProxySubmission]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} submissionChannel
+ * @param {ActionParam.PrimitiveType<"timestamp">} submissionDate
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface completeRelaySession extends ActionDefinition<completeRelaySession.Signatures> {
+export interface relayDocumentSubmission extends ActionDefinition<relayDocumentSubmission.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'completeRelaySession';
-    description: 'Mark a relay session as completed after the member has successfully submitted their procedure.';
-    displayName: 'Complete Relay Session';
+    apiName: 'relayDocumentSubmission';
+    description: "Relays a member's document submission through the appropriate procedure channel, applying governance gate checks.";
+    displayName: 'Relay Document Submission';
     modifiedEntities: {
-      RelaySession: {
+      RelaySubmission: {
         created: true;
         modified: false;
       };
     };
-    parameters: completeRelaySession.ParamsDefinition;
-    rid: 'ri.action.complete-relay-session';
+    parameters: relayDocumentSubmission.ParamsDefinition;
+    rid: 'ri.action.relay-document-submission';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'complete-relay-session';
+    unsanitizedApiName: 'relay-document-submission';
 
-    signatures: completeRelaySession.Signatures;
+    signatures: relayDocumentSubmission.Signatures;
   };
-  apiName: 'completeRelaySession';
+  apiName: 'relayDocumentSubmission';
   type: 'action';
-  unsanitizedApiName: 'complete-relay-session';
+  unsanitizedApiName: 'relay-document-submission';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const completeRelaySession: completeRelaySession = {
-  apiName: 'completeRelaySession',
+export const relayDocumentSubmission: relayDocumentSubmission = {
+  apiName: 'relayDocumentSubmission',
   type: 'action',
-  unsanitizedApiName: 'complete-relay-session',
+  unsanitizedApiName: 'relay-document-submission',
   osdkMetadata: $osdkMetadata,
 };

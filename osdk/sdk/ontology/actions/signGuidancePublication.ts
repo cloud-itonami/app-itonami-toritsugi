@@ -8,14 +8,14 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace initiateRelaySession {
+export namespace signGuidancePublication {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    completedTimestamp: {
-      displayName: 'CompletedTimestamp';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,29 +47,53 @@ export namespace initiateRelaySession {
       nullable: false;
       type: 'string';
     };
-    isSelfSubmitMode: {
-      displayName: 'IsSelfSubmitMode';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    relayDepth: {
-      displayName: 'RelayDepth';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    sessionStatus: {
-      displayName: 'SessionStatus';
+    isDryRun: {
+      displayName: 'IsDryRun';
       multiplicity: false;
       nullable: false;
+      type: 'boolean';
+    };
+    isSigned: {
+      displayName: 'IsSigned';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    meshTopic: {
+      displayName: 'MeshTopic';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    startedTimestamp: {
-      displayName: 'StartedTimestamp';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    publicationDate: {
+      displayName: 'PublicationDate';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    publicationStatus: {
+      displayName: 'PublicationStatus';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceCitations: {
+      displayName: 'SourceCitations';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +110,10 @@ export namespace initiateRelaySession {
   };
 
   /**
-   * Start a new relay session for a member, surfacing eligible procedures and beginning the 案内 + 伴走 flow.
+   * Cryptographically signs a dry-run guidance publication using the actor's self-custodied mesh-runtime key.
    */
   export interface Params {
-    readonly completedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +125,21 @@ export namespace initiateRelaySession {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSelfSubmitMode?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isDryRun: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly relayDepth?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly isSigned: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly sessionStatus: ActionParam.PrimitiveType<'string'>;
+    readonly meshTopic?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly startedTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly publicationDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly publicationStatus?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceCitations?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,68 +149,72 @@ export namespace initiateRelaySession {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Start a new relay session for a member, surfacing eligible procedures and beginning the 案内 + 伴走 flow.
+     * Cryptographically signs a dry-run guidance publication using the actor's self-custodied mesh-runtime key.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: initiateRelaySession.Params,
+      args: signGuidancePublication.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<initiateRelaySession.Params>,
+      args: ReadonlyArray<signGuidancePublication.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Start a new relay session for a member, surfacing eligible procedures and beginning the 案内 + 伴走 flow.
+ * Cryptographically signs a dry-run guidance publication using the actor's self-custodied mesh-runtime key.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} completedTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isSelfSubmitMode]
- * @param {ActionParam.PrimitiveType<"integer">} [relayDepth]
- * @param {ActionParam.PrimitiveType<"string">} sessionStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} startedTimestamp
+ * @param {ActionParam.PrimitiveType<"boolean">} isDryRun
+ * @param {ActionParam.PrimitiveType<"boolean">} isSigned
+ * @param {ActionParam.PrimitiveType<"string">} [meshTopic]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} publicationDate
+ * @param {ActionParam.PrimitiveType<"string">} [publicationStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [sourceCitations]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface initiateRelaySession extends ActionDefinition<initiateRelaySession.Signatures> {
+export interface signGuidancePublication extends ActionDefinition<signGuidancePublication.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'initiateRelaySession';
-    description: 'Start a new relay session for a member, surfacing eligible procedures and beginning the 案内 + 伴走 flow.';
-    displayName: 'Initiate Relay Session';
+    apiName: 'signGuidancePublication';
+    description: "Cryptographically signs a dry-run guidance publication using the actor's self-custodied mesh-runtime key.";
+    displayName: 'Sign Guidance Publication';
     modifiedEntities: {
-      RelaySession: {
+      GuidancePublication: {
         created: true;
         modified: false;
       };
     };
-    parameters: initiateRelaySession.ParamsDefinition;
-    rid: 'ri.action.initiate-relay-session';
+    parameters: signGuidancePublication.ParamsDefinition;
+    rid: 'ri.action.sign-guidance-publication';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'initiate-relay-session';
+    unsanitizedApiName: 'sign-guidance-publication';
 
-    signatures: initiateRelaySession.Signatures;
+    signatures: signGuidancePublication.Signatures;
   };
-  apiName: 'initiateRelaySession';
+  apiName: 'signGuidancePublication';
   type: 'action';
-  unsanitizedApiName: 'initiate-relay-session';
+  unsanitizedApiName: 'sign-guidance-publication';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const initiateRelaySession: initiateRelaySession = {
-  apiName: 'initiateRelaySession',
+export const signGuidancePublication: signGuidancePublication = {
+  apiName: 'signGuidancePublication',
   type: 'action',
-  unsanitizedApiName: 'initiate-relay-session',
+  unsanitizedApiName: 'sign-guidance-publication',
   osdkMetadata: $osdkMetadata,
 };

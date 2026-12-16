@@ -1,9 +1,10 @@
 export {
-  assembleDocumentChecklist,
   assessMemberEligibility,
-  completeRelaySession,
-  initiateRelaySession,
-  publishGuidanceRecord,
+  completeMemberRelay,
+  draftGuidancePublication,
+  initiateMemberRelay,
+  relayDocumentSubmission,
+  signGuidancePublication,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
@@ -11,12 +12,14 @@ export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  DocumentChecklist,
+  DocumentChecklistItem,
   EligibilityAssessment,
-  GuidanceRecord,
-  MemberProfile,
+  RepositoryAnchor,
+  GuidancePublication,
+  MemberRelayRecord,
+  SekaiShushuDomain,
   ProcedureDefinition,
-  RelaySession,
+  RelaySubmission,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

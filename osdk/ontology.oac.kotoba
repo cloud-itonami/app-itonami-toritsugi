@@ -6,111 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-toritsugi")
   (:iri-base "https://itonami.cloud/ns/toritsugi-procedure-concierge#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :toritsugi-procedure-concierge/MemberProfile
+  (class :toritsugi-procedure-concierge/MemberRelayRecord
     (:extends [:kotoba/Resource])
-    (:implements [:toritsugi-procedure-concierge/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :toritsugi-procedure-concierge/entityId)
-    (:required [:toritsugi-procedure-concierge/entityId :toritsugi-procedure-concierge/displayName :toritsugi-procedure-concierge/jurisdictionCode :toritsugi-procedure-concierge/consentTimestamp :toritsugi-procedure-concierge/isActive])
-    (:invariant "A RelaySession cannot transition to in-progress unless the associated MemberProfile has a non-null consentTimestamp.")
-    (:meaning "Enforces that no procedure relay or delegated submission occurs without explicit member consent."))
+    (:required [:toritsugi-procedure-concierge/entityId :toritsugi-procedure-concierge/memberDid :toritsugi-procedure-concierge/consentScope :toritsugi-procedure-concierge/relayStatus :toritsugi-procedure-concierge/initiatedAt :toritsugi-procedure-concierge/completedAt :toritsugi-procedure-concierge/isSelfSubmit])
+    (:invariant "A MemberRelayRecord must have a non-empty consentScope before any RelaySubmission can be created against it.")
+    (:meaning "Enforces that a member's consent scope is explicitly defined and bounded before any relay action proceeds."))
 
   (class :toritsugi-procedure-concierge/ProcedureDefinition
     (:extends [:kotoba/Resource])
-    (:implements [:toritsugi-procedure-concierge/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :toritsugi-procedure-concierge/entityId)
-    (:required [:toritsugi-procedure-concierge/entityId :toritsugi-procedure-concierge/procedureName :toritsugi-procedure-concierge/issuingAuthority :toritsugi-procedure-concierge/legalBasis :toritsugi-procedure-concierge/jurisdictionScope :toritsugi-procedure-concierge/estimatedDurationMinutes])
-    (:invariant "A ProcedureDefinition linked to a MemberProfile via memberProcedureRelay must have a jurisdictionScope that matches the member's jurisdictio")
-    (:meaning "Validates that a ProcedureDefinition's jurisdictionScope matches the MemberProfile's jurisdictionCode."))
+    (:required [:toritsugi-procedure-concierge/entityId :toritsugi-procedure-concierge/procedureCode :toritsugi-procedure-concierge/jurisdictionCode :toritsugi-procedure-concierge/procedureName :toritsugi-procedure-concierge/issuingAuthority :toritsugi-procedure-concierge/legalBasis :toritsugi-procedure-concierge/estimatedDurationDays])
+    (:invariant "If a RelaySubmission has isProxySubmission=true, then governanceGateLevel must be >= 6.")
+    (:meaning "Ensures proxy (代行) submissions are gated at Council Lv6+ and cannot bypass governance checks."))
 
-  (class :toritsugi-procedure-concierge/DocumentChecklist
+  (class :toritsugi-procedure-concierge/DocumentChecklistItem
     (:extends [:kotoba/Resource])
-    (:implements [:toritsugi-procedure-concierge/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :toritsugi-procedure-concierge/entityId)
-    (:required [:toritsugi-procedure-concierge/entityId :toritsugi-procedure-concierge/documentName :toritsugi-procedure-concierge/documentType :toritsugi-procedure-concierge/isObtained :toritsugi-procedure-concierge/obtainedTimestamp])
-    (:invariant "If a RelaySession has isSelfSubmitMode=false, it must be gated by an explicit R3 authorization flag not present in R0-R2 profiles.")
-    (:meaning "Enforces the 行政書士法-safe boundary: R0-R2 modes require isSelfSubmitMode=true; R3 delegated submission is gated."))
-
-  (class :toritsugi-procedure-concierge/RelaySession
-    (:extends [:kotoba/Resource])
-    (:implements [:toritsugi-procedure-concierge/DomainGovernedArtifact])
-    (:primary-key :toritsugi-procedure-concierge/entityId)
-    (:required [:toritsugi-procedure-concierge/entityId :toritsugi-procedure-concierge/sessionStatus :toritsugi-procedure-concierge/startedTimestamp :toritsugi-procedure-concierge/completedTimestamp :toritsugi-procedure-concierge/isSelfSubmitMode :toritsugi-procedure-concierge/relayDepth])
-    (:invariant "A GuidanceRecord with isPublished=true must have a non-empty sourceCitations field and isSigned=true.")
-    (:meaning "Ensures every GuidanceRecord carries source citations and is not published without proper signing."))
+    (:required [:toritsugi-procedure-concierge/entityId :toritsugi-procedure-concierge/documentName :toritsugi-procedure-concierge/documentFormat :toritsugi-procedure-concierge/isMandatory :toritsugi-procedure-concierge/submissionMethod :toritsugi-procedure-concierge/isSubmitted :toritsugi-procedure-concierge/submittedAt])
+    (:invariant "A RelaySubmission with egressPermitted=false must not have any associated GuidancePublication with isSigned=true.")
+    (:meaning "Enforces Green-Cross ADR-2608130100 egress posture on all relay submissions."))
 
   (class :toritsugi-procedure-concierge/EligibilityAssessment
     (:extends [:kotoba/Resource])
-    (:implements [:toritsugi-procedure-concierge/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :toritsugi-procedure-concierge/entityId)
-    (:required [:toritsugi-procedure-concierge/entityId :toritsugi-procedure-concierge/benefitName :toritsugi-procedure-concierge/isEligible :toritsugi-procedure-concierge/confidenceScore :toritsugi-procedure-concierge/assessedTimestamp :toritsugi-procedure-concierge/sourceProcedureId])
-    (:invariant "A RelaySession cannot transition to completed unless every DocumentChecklist linked through its ProcedureDefinition has isObtained=true.")
-    (:meaning "Guarantees that a RelaySession cannot be completed unless all required DocumentChecklist items are obtained."))
+    (:required [:toritsugi-procedure-concierge/entityId :toritsugi-procedure-concierge/assessmentDate :toritsugi-procedure-concierge/isEligible :toritsugi-procedure-concierge/confidenceScore :toritsugi-procedure-concierge/matchedCriteria :toritsugi-procedure-concierge/unmatchedCriteria :toritsugi-procedure-concierge/sourceProcedureCode])
+    (:invariant "A GuidancePublication with isDryRun=true must have isSigned=false; signing transitions it out of dry-run.")
+    (:meaning "Guarantees that guidance publications remain in dry-run state until explicitly signed under Council governance."))
 
-  (class :toritsugi-procedure-concierge/GuidanceRecord
+  (class :toritsugi-procedure-concierge/RelaySubmission
     (:extends [:kotoba/Resource])
-    (:implements [:toritsugi-procedure-concierge/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :toritsugi-procedure-concierge/entityId)
-    (:required [:toritsugi-procedure-concierge/entityId :toritsugi-procedure-concierge/recordContent :toritsugi-procedure-concierge/isPublished :toritsugi-procedure-concierge/publishedTimestamp :toritsugi-procedure-concierge/sourceCitations :toritsugi-procedure-concierge/isSigned])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A source-cited aggregate guidance or relay record published by the toritsugi actor (self-publication backlog)."))
+    (:required [:toritsugi-procedure-concierge/entityId :toritsugi-procedure-concierge/submissionDate :toritsugi-procedure-concierge/submissionChannel :toritsugi-procedure-concierge/governanceGateLevel :toritsugi-procedure-concierge/isProxySubmission])
+    (:invariant "An EligibilityAssessment with confidenceScore < 0.7 must not be linked to a GuidancePublication with publicationStatus=published.")
+    (:meaning "Requires a minimum confidence score before an eligibility assessment can be presented as actionable guidance."))
 
-  (relation :toritsugi-procedure-concierge/memberProcedureRelay
-    (:from :toritsugi-procedure-concierge/MemberProfile)
+  (class :toritsugi-procedure-concierge/GuidancePublication
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :toritsugi-procedure-concierge/entityId)
+    (:required [:toritsugi-procedure-concierge/entityId :toritsugi-procedure-concierge/publicationDate :toritsugi-procedure-concierge/isSigned :toritsugi-procedure-concierge/isDryRun :toritsugi-procedure-concierge/sourceCitations :toritsugi-procedure-concierge/meshTopic :toritsugi-procedure-concierge/publicationStatus])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A self-published guidance or relay record drafted by the toritsugi actor, tracked through dry-run and signed publication states."))
+
+  (relation :toritsugi-procedure-concierge/memberRelayProcedure
+    (:from :toritsugi-procedure-concierge/MemberRelayRecord)
     (:to :toritsugi-procedure-concierge/ProcedureDefinition)
     (:foreign-key :toritsugi-procedure-concierge/entityId))
 
-  (relation :toritsugi-procedure-concierge/procedureDocumentChecklist
+  (relation :toritsugi-procedure-concierge/procedureChecklistItems
     (:from :toritsugi-procedure-concierge/ProcedureDefinition)
-    (:to :toritsugi-procedure-concierge/DocumentChecklist)
+    (:to :toritsugi-procedure-concierge/DocumentChecklistItem)
     (:foreign-key :toritsugi-procedure-concierge/entityId))
 
-  (relation :toritsugi-procedure-concierge/memberRelaySession
-    (:from :toritsugi-procedure-concierge/MemberProfile)
-    (:to :toritsugi-procedure-concierge/RelaySession)
-    (:foreign-key :toritsugi-procedure-concierge/entityId))
-
-  (relation :toritsugi-procedure-concierge/sessionEligibilityAssessment
-    (:from :toritsugi-procedure-concierge/RelaySession)
+  (relation :toritsugi-procedure-concierge/procedureEligibilityAssessments
+    (:from :toritsugi-procedure-concierge/ProcedureDefinition)
     (:to :toritsugi-procedure-concierge/EligibilityAssessment)
     (:foreign-key :toritsugi-procedure-concierge/entityId))
 
-  (relation :toritsugi-procedure-concierge/procedureGuidanceRecord
-    (:from :toritsugi-procedure-concierge/ProcedureDefinition)
-    (:to :toritsugi-procedure-concierge/GuidanceRecord)
+  (relation :toritsugi-procedure-concierge/memberRelaySubmissions
+    (:from :toritsugi-procedure-concierge/MemberRelayRecord)
+    (:to :toritsugi-procedure-concierge/RelaySubmission)
     (:foreign-key :toritsugi-procedure-concierge/entityId))
 
-  (action :toritsugi-procedure-concierge/initiate-relay-session
-    (:target :toritsugi-procedure-concierge/RelaySession)
+  (relation :toritsugi-procedure-concierge/procedureGuidancePublications
+    (:from :toritsugi-procedure-concierge/ProcedureDefinition)
+    (:to :toritsugi-procedure-concierge/GuidancePublication)
+    (:foreign-key :toritsugi-procedure-concierge/entityId))
+
+  (cross-relation :toritsugi-procedure-concierge/toritsugiProcedureConciergeToRepositoryAnchor
+    (:from :toritsugi-procedure-concierge/MemberRelayRecord)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :toritsugi-procedure-concierge/repositoryAnchorId))
+
+  (cross-relation :toritsugi-procedure-concierge/toritsugiProcedureConciergeToCanonicalParent
+    (:from :toritsugi-procedure-concierge/MemberRelayRecord)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :toritsugi-procedure-concierge/canonicalTargetId))
+
+  (action :toritsugi-procedure-concierge/initiate-member-relay
+    (:target :toritsugi-procedure-concierge/MemberRelayRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Start a new relay session for a member, surfacing eligible procedures and beginning the 案内 + 伴走 flow."))
+    (:meaning "Creates a new relay record for a consenting member, establishing consent scope and linking to the target procedure."))
 
   (action :toritsugi-procedure-concierge/assess-member-eligibility
     (:target :toritsugi-procedure-concierge/EligibilityAssessment)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Evaluate a member's eligibility for a specific benefit or procedure based on jurisdiction and profile data."))
+    (:meaning "Runs an eligibility assessment for a member against a procedure's criteria, producing a confidence-scored determination."))
 
-  (action :toritsugi-procedure-concierge/assemble-document-checklist
-    (:target :toritsugi-procedure-concierge/DocumentChecklist)
+  (action :toritsugi-procedure-concierge/relay-document-submission
+    (:target :toritsugi-procedure-concierge/RelaySubmission)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Generate the 必要書類 checklist for a member based on the selected procedure definition."))
+    (:meaning "Relays a member's document submission through the appropriate procedure channel, applying governance gate checks."))
 
-  (action :toritsugi-procedure-concierge/publish-guidance-record
-    (:target :toritsugi-procedure-concierge/GuidanceRecord)
+  (action :toritsugi-procedure-concierge/draft-guidance-publication
+    (:target :toritsugi-procedure-concierge/GuidancePublication)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sign and emit a guidance record to the mesh (gated at Council Lv6+; R0 = dry-run only)."))
+    (:meaning "Creates a dry-run guidance publication draft with source citations, pending Council-level signing."))
 
-  (action :toritsugi-procedure-concierge/complete-relay-session
-    (:target :toritsugi-procedure-concierge/RelaySession)
+  (action :toritsugi-procedure-concierge/sign-guidance-publication
+    (:target :toritsugi-procedure-concierge/GuidancePublication)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a relay session as completed after the member has successfully submitted their procedure."))
+    (:meaning "Cryptographically signs a dry-run guidance publication using the actor's self-custodied mesh-runtime key."))
+
+  (action :toritsugi-procedure-concierge/complete-member-relay
+    (:target :toritsugi-procedure-concierge/MemberRelayRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a member relay record as completed, recording the completion timestamp and final status."))
 
 )

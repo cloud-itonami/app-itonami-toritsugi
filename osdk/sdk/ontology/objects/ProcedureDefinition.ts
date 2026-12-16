@@ -1,9 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MemberProfile } from './MemberProfile.js';
-import type { DocumentChecklist } from './DocumentChecklist.js';
-import type { GuidanceRecord } from './GuidanceRecord.js';
+import type { MemberRelayRecord } from './MemberRelayRecord.js';
+import type { DocumentChecklistItem } from './DocumentChecklistItem.js';
+import type { EligibilityAssessment } from './EligibilityAssessment.js';
+import type { GuidancePublication } from './GuidancePublication.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,26 +20,37 @@ import type {
 
 export namespace ProcedureDefinition {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'estimatedDurationMinutes'
+    | 'estimatedDurationDays'
     | 'executionMode'
     | 'governanceStatus'
     | 'issuingAuthority'
-    | 'jurisdictionScope'
+    | 'jurisdictionCode'
     | 'legalBasis'
+    | 'ontologyVerificationState'
+    | 'procedureCode'
     | 'procedureName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly documentChecklists: DocumentChecklist.ObjectSet;
-    readonly guidanceRecords: GuidanceRecord.ObjectSet;
-    readonly memberProfiles: $SingleLinkAccessor<MemberProfile>;
+    readonly checklistItems: DocumentChecklistItem.ObjectSet;
+    readonly eligibilityAssessments: EligibilityAssessment.ObjectSet;
+    readonly guidancePublications: GuidancePublication.ObjectSet;
+    readonly memberRelayRecords: $SingleLinkAccessor<MemberRelayRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,9 +72,9 @@ export namespace ProcedureDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'EstimatedDurationMinutes'
+     *   display name: 'EstimatedDurationDays'
      */
-    readonly estimatedDurationMinutes: $PropType['integer'] | undefined;
+    readonly estimatedDurationDays: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -84,9 +96,9 @@ export namespace ProcedureDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionScope'
+     *   display name: 'JurisdictionCode'
      */
-    readonly jurisdictionScope: $PropType['string'] | undefined;
+    readonly jurisdictionCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,9 +108,27 @@ export namespace ProcedureDefinition {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProcedureCode'
+     */
+    readonly procedureCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ProcedureName'
      */
     readonly procedureName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +171,7 @@ export interface ProcedureDefinition extends $ObjectTypeDefinition {
     strictProps: ProcedureDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProcedureDefinition';
-    description: 'A coded government procedure sourced from lex/ EDN files, containing name, authority, required documents, and legal basis.';
+    description: 'A coded government or municipal procedure including its authority, required documents, and step-by-step guidance.';
     displayName: 'Procedure Definition';
     icon: {
       type: 'blueprint';
@@ -150,20 +180,27 @@ export interface ProcedureDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      documentChecklists: $ObjectMetadata.Link<DocumentChecklist, true>;
-      guidanceRecords: $ObjectMetadata.Link<GuidanceRecord, true>;
-      memberProfiles: $ObjectMetadata.Link<MemberProfile, false>;
+      checklistItems: $ObjectMetadata.Link<DocumentChecklistItem, true>;
+      eligibilityAssessments: $ObjectMetadata.Link<EligibilityAssessment, true>;
+      guidancePublications: $ObjectMetadata.Link<GuidancePublication, true>;
+      memberRelayRecords: $ObjectMetadata.Link<MemberRelayRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,9 +222,9 @@ export interface ProcedureDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EstimatedDurationMinutes'
+       *   display name: 'EstimatedDurationDays'
        */
-      estimatedDurationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      estimatedDurationDays: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +246,9 @@ export interface ProcedureDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionScope'
+       *   display name: 'JurisdictionCode'
        */
-      jurisdictionScope: $PropertyDef<'string', 'nullable', 'single'>;
+      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,9 +258,27 @@ export interface ProcedureDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProcedureCode'
+       */
+      procedureCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ProcedureName'
        */
       procedureName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

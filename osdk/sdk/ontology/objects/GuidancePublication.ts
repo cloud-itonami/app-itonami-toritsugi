@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ProcedureDefinition } from './ProcedureDefinition.js';
-import type { RelaySession } from './RelaySession.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,44 +15,42 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MemberProfile {
+export namespace GuidancePublication {
   export type PropertyKeys =
-    | 'consentTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'displayName'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'jurisdictionCode'
+    | 'isDryRun'
+    | 'isSigned'
+    | 'meshTopic'
+    | 'ontologyVerificationState'
+    | 'publicationDate'
+    | 'publicationStatus'
+    | 'repositoryAnchorId'
+    | 'sourceCitations'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly procedureDefinitions: ProcedureDefinition.ObjectSet;
-    readonly relaySessions: RelaySession.ObjectSet;
+    readonly procedureDefinition: $SingleLinkAccessor<ProcedureDefinition>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConsentTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly consentTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DisplayName'
-     */
-    readonly displayName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +78,51 @@ export namespace MemberProfile {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsDryRun'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isDryRun: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'IsSigned'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly isSigned: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MeshTopic'
+     */
+    readonly meshTopic: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublicationDate'
+     */
+    readonly publicationDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PublicationStatus'
+     */
+    readonly publicationStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceCitations'
+     */
+    readonly sourceCitations: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -105,35 +138,35 @@ export namespace MemberProfile {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MemberProfile, MemberProfile.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<GuidancePublication, GuidancePublication.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MemberProfile.Props = keyof MemberProfile.Props,
-  > = $Osdk.Instance<MemberProfile, OPTIONS, K>;
+    K extends keyof GuidancePublication.Props = keyof GuidancePublication.Props,
+  > = $Osdk.Instance<GuidancePublication, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MemberProfile.Props = keyof MemberProfile.Props,
+    K extends keyof GuidancePublication.Props = keyof GuidancePublication.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MemberProfile extends $ObjectTypeDefinition {
+export interface GuidancePublication extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MemberProfile';
+  apiName: 'GuidancePublication';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MemberProfile.ObjectSet;
-    props: MemberProfile.Props;
-    linksType: MemberProfile.Links;
-    strictProps: MemberProfile.StrictProps;
+    objectSet: GuidancePublication.ObjectSet;
+    props: GuidancePublication.Props;
+    linksType: GuidancePublication.Links;
+    strictProps: GuidancePublication.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'MemberProfile';
-    description: 'A consenting member whose identity and eligibility context are relayed through toritsugi procedures.';
-    displayName: 'Member Profile';
+    apiName: 'GuidancePublication';
+    description: 'A self-published guidance or relay record drafted by the toritsugi actor, tracked through dry-run and signed publication states.';
+    displayName: 'Guidance Publication';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,14 +174,13 @@ export interface MemberProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      procedureDefinitions: $ObjectMetadata.Link<ProcedureDefinition, true>;
-      relaySessions: $ObjectMetadata.Link<RelaySession, true>;
+      procedureDefinition: $ObjectMetadata.Link<ProcedureDefinition, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,21 +189,15 @@ export interface MemberProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConsentTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      consentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DisplayName'
-       */
-      displayName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +225,51 @@ export interface MemberProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsDryRun'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDryRun: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'IsSigned'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      isSigned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MeshTopic'
+       */
+      meshTopic: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublicationDate'
+       */
+      publicationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PublicationStatus'
+       */
+      publicationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceCitations'
+       */
+      sourceCitations: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,7 +283,7 @@ export interface MemberProfile extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MemberProfile';
+    rid: 'ri.GuidancePublication';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -229,13 +291,13 @@ export interface MemberProfile extends $ObjectTypeDefinition {
   };
 }
 
-export const MemberProfile = {
+export const GuidancePublication = {
   type: 'object',
-  apiName: 'MemberProfile',
+  apiName: 'GuidancePublication',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MemberProfile',
+    rid: 'ri.GuidancePublication',
   },
-} satisfies MemberProfile & { internalDoNotUseMetadata: { rid: string } } as MemberProfile;
+} satisfies GuidancePublication & { internalDoNotUseMetadata: { rid: string } } as GuidancePublication;
